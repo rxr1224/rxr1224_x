@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <header class="header">
+        <div>
+            <h1>My Finance</h1>
+            <p>Manage your money wisely.</p>
+        </div>
+        <div class="profile-icon">👤</div>
+    </header>
+
+    <!-- SELECT DATE -->
+    <section class="content-card">
+        <h2>Select Date</h2>
+        <input type="date" id="selectedDate">
+        <p class="description">Choose the day you want to manage.</p>
+    </section>
+
+    <!-- DAILY SAVINGS -->
+    <section class="balance-card">
+        <p>Money Saved Today</p>
+        <h2>₱<span id="remainingBudget">0.00</span></h2>
+        <p class="balance-note">Daily budget minus daily expenses</p>
+    </section>
+
+    <!-- DAILY SUMMARY -->
+    <section class="summary">
+        <div class="summary-card">
+            <div class="card-icon income-icon">💰</div>
+            <p>Daily Budget</p>
+            <h2>₱<span id="dailyBudgetDisplay">0.00</span></h2>
+        </div>
+
+        <div class="summary-card">
+            <div class="card-icon budget-icon">🛒</div>
+            <p>Daily Expenses</p>
+            <h2>₱<span id="totalExpenses">0.00</span></h2>
+        </div>
+    </section>
+
+    <!-- SET DAILY BUDGET -->
+    <section class="content-card">
+        <h2>Set Daily Budget</h2>
+        <p class="description">
+            Only one budget is allowed for each date.
+        </p>
+
+        <input
+            type="number"
+            id="BudgetAmount"
+            placeholder="Enter daily budget"
+            min="0.01"
+            step="0.01"
+        >
+
+        <button class="primary-button" onclick="SetBudget()" type="button">
+            Save Daily Budget
+        </button>
+    </section>
+
+    <!-- ADD EXPENSE -->
+    <section class="content-card">
+        <h2>Add New Expense</h2>
+        <p class="description">
+            Record your spending for the selected date.
+        </p>
+
+        <label for="ExpenseName">Expense Name</label>
+        <input
+            type="text"
+            id="ExpenseName"
+            placeholder="Example: Food"
+        >
+
+        <label for="ExpenseAmount">Amount</label>
+        <input
+            type="number"
+            id="ExpenseAmount"
+            placeholder="Example: 100.50"
+            min="0.01"
+            step="0.01"
+        >
+
+        <button class="primary-button" onclick="AddExpense()" type="button">
+            + Add Expense
+        </button>
+    </section>
+
+    <!-- EXPENSE GRAPH -->
+    <section class="content-card">
+        <h2>Daily Financial Report</h2>
+        <p class="description">
+            Compare your budget, expenses, and savings each day.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="expenseChart"></canvas>
+        </div>
+    </section>
+
+    <!-- DAILY HISTORY -->
+    <section class="content-card">
+        <h2>Daily Budget History</h2>
+        <p class="description">
+            Review your previous budgets and savings.
+        </p>
+
+        <div id="historyList"></div>
+    </section>
+
+    <!-- EXPENSE LIST -->
+    <section class="content-card">
+        <h2>Expenses for Selected Date</h2>
+        <p class="description" id="expenseDateLabel"></p>
+
+        <ul id="ExpenseList"></ul>
+    </section>
+
+    <footer>
+        <p>My Finance © 2026 | Daily Expense Tracker</p>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
